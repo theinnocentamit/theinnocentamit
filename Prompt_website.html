@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8f6">
+<title>Promptly — Discover AI Image Prompts</title>
+<meta name="description" content="Discover inspiring AI image prompts. Explore creative styles, copy detailed prompts, and use them with your favourite AI image generator.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f8f8f6;color:#20201e}
+h1,h2,h3,.brand{font-family:'Manrope',sans-serif}
+button,input,textarea{font:inherit}
+html{scroll-behavior:smooth}
+.card-image{transition:transform .45s ease}
+.art-card:hover .card-image{transform:scale(1.045)}
+.art-card{transition:box-shadow .2s ease,transform .2s ease}
+.art-card:hover{box-shadow:0 10px 30px #0000000c;transform:translateY(-2px)}
+.category-btn.active{background:#20201e;color:#fff;border-color:#20201e}
+.modal-scroll{scrollbar-width:thin}
+#modal{overscroll-behavior:contain}
+body.modal-open{overflow:hidden}
+.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 border-b border-black/[.07] bg-[#f8f8f6]/95 backdrop-blur-xl">
+  <div class="mx-auto flex h-[66px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
+
+    <a href="#" class="brand flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#22221f] text-white">✳</span>
+      promptly<span class="-ml-2 text-[#8b6be8]">.</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-[13px] font-medium text-zinc-500 md:flex">
+      <a href="#explore" class="text-zinc-900">Explore</a>
+      <a href="#explore" data-nav-category="Photography" class="hover:text-black">Photography</a>
+      <a href="#explore" data-nav-category="Digital Art" class="hover:text-black">Digital Art</a>
+      <a href="#explore" data-nav-category="Products" class="hover:text-black">Products</a>
+    </nav>
+
+    <button id="mobileSearchBtn" class="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 md:hidden" aria-label="Focus search">⌕</button>
+
+    <a href="#explore" class="rounded-full bg-[#22221f] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-700 sm:px-5 sm:text-sm">
+      Explore prompts ↗
+    </a>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="border-b border-black/[.06]">
+  <div class="mx-auto max-w-[1320px] px-4 pb-9 pt-12 text-center sm:px-7 sm:pb-12 sm:pt-16 lg:px-10 lg:pt-20">
+
+    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.15em] text-violet-700">
+      <span>✦</span> Your AI creativity library
+    </div>
+
+    <h1 class="mx-auto max-w-3xl text-[38px] font-extrabold leading-[1.12] tracking-[-.055em] sm:text-6xl lg:text-[68px]">
+      Find the image.<br>
+      <span class="text-[#8b6be8]">Unlock the prompt.</span>
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-zinc-500 sm:text-base">
+      Explore beautiful AI image ideas, discover the prompts behind them, and make them your own.
+    </p>
+
+    <div class="mx-auto mt-7 flex max-w-xl items-center gap-3 rounded-2xl border border-black/[.08] bg-white p-2 pl-4 shadow-sm focus-within:border-violet-300">
+
+      <svg class="h-5 w-5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 4 4"/>
+      </svg>
+
+      <input id="search" type="search" placeholder="Search portraits, products, cinematic art..." class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-zinc-400">
+
+      <button id="searchBtn" class="rounded-xl bg-[#22221f] px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-700">
+        Search
+      </button>
+
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-400">
+      <span>Discover ideas</span>
+      <span>·</span>
+      <span>Copy prompts</span>
+      <span>·</span>
+      <span>Create anywhere</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN GALLERY -->
+<main id="explore" class="mx-auto max-w-[1320px] scroll-mt-24 px-4 py-9 sm:px-7 sm:py-12 lg:px-10">
+
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="mb-2 text-[10px] font-bold uppercase tracking-[.18em] text-violet-700">The inspiration feed</p>
+      <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Explore prompts</h2>
+      <p class="mt-2 text-xs text-zinc-500 sm:text-sm">Click any image to reveal its prompt.</p>
+    </div>
+    <div class="text-xs text-zinc-500"><span id="resultCount">12</span> creative ideas</div>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div id="filters" class="mb-7 flex gap-2 overflow-x-auto pb-1">
+
+    <button class="category-btn active shrink-0 rounded-full border border-black/10 px-4 py-2 text-xs font-medium" data-category="All">
+      All prompts
+    </button>
+
+    <button class="category-btn shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium" data-category="Photography">
+      Photography
+    </button>
+
+    <button class="category-btn shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium" data-category="Digital Art">
+      Digital art
+    </button>
+
+    <button class="category-btn shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium" data-category="Products">
+      Product photography
+    </button>
+
+    <button class="category-btn shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium" data-category="Architecture">
+      Architecture
+    </button>
+
+    <button class="category-btn shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium" data-category="Portraits">
+      Portraits
+    </button>
+
+  </div>
+
+  <!-- IMAGE GRID -->
+  <div id="gallery" class="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+  <div id="noResults" class="hidden rounded-2xl border border-dashed border-zinc-300 py-16 text-center">
+    <p class="text-lg font-bold">No prompts found</p>
+    <p class="mt-2 text-sm text-zinc-500">Try another search or category.</p>
+    <button id="resetSearch" class="mt-4 rounded-full bg-black px-5 py-2 text-xs text-white">Show all prompts</button>
+  </div>
+
+  <div class="mt-12 text-center">
+    <button id="showMore" class="rounded-full border border-black/15 bg-white px-7 py-3 text-xs font-semibold transition hover:border-black hover:bg-black hover:text-white">
+      Explore all prompts ↓
+    </button>
+  </div>
+
+</main>
+
+<!-- HOW IT WORKS -->
+<section class="border-y border-black/[.06] bg-white">
+  <div class="mx-auto max-w-[1320px] px-4 py-12 sm:px-7 sm:py-16 lg:px-10">
+
+    <div class="mx-auto max-w-xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[.2em] text-violet-700">Simple workflow</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight">From inspiration to creation.</h2>
+      <p class="mt-4 text-sm leading-6 text-zinc-500">Find a visual idea, copy its prompt, and create your own version using your favourite AI tool.</p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+
+      <article class="rounded-2xl border border-black/[.06] bg-[#f8f8f6] p-6">
+        <span class="text-xs font-semibold text-violet-700">STEP 01</span>
+        <div class="mt-5 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-lg text-violet-700">⌕</div>
+        <h3 class="mt-5 font-semibold">Discover an image</h3>
+        <p class="mt-2 text-xs leading-6 text-zinc-500">Browse the visual gallery and choose an image style that inspires you.</p>
+      </article>
+
+      <article class="rounded-2xl border border-black/[.06] bg-[#f8f8f6] p-6">
+        <span class="text-xs font-semibold text-violet-700">STEP 02</span>
+        <div class="mt-5 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-lg text-violet-700">▤</div>
+        <h3 class="mt-5 font-semibold">Copy the prompt</h3>
+        <p class="mt-2 text-xs leading-6 text-zinc-500">Open the image to see its detailed prompt. Copy it or edit the wording first.</p>
+      </article>
+
+      <article class="rounded-2xl border border-black/[.06] bg-[#f8f8f6] p-6">
+        <span class="text-xs font-semibold text-violet-700">STEP 03</span>
+        <div class="mt-5 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-lg text-violet-700">↗</div>
+        <h3 class="mt-5 font-semibold">Create with AI</h3>
+        <p class="mt-2 text-xs leading-6 text-zinc-500">Paste your prompt into Gemini, ChatGPT, Midjourney or another compatible image generator.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="mx-auto flex max-w-[1320px] flex-col gap-3 px-5 py-7 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+  <a href="#" class="brand text-base font-extrabold text-zinc-900">promptly<span class="text-violet-600">.</span></a>
+  <p>Image inspiration. Prompts for your favourite AI tools.</p>
+  <p>© <span id="year"></span> Promptly Studio</p>
+</footer>
+
+<!-- PROMPT DETAIL MODAL -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+  <div class="modal-scroll max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl bg-[#fbfbf9] shadow-2xl sm:rounded-3xl">
+
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-black/[.07] bg-[#fbfbf9]/95 px-5 py-4 backdrop-blur sm:px-6">
+
+      <div class="brand text-base font-extrabold">
+        promptly<span class="text-violet-600">.</span>
+        <span class="ml-2 font-normal text-zinc-400">/ Prompt details</span>
+      </div>
+
+      <button id="closeModal" class="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-lg hover:bg-zinc-100" aria-label="Close prompt">
+        ×
+      </button>
+
+    </div>
+
+    <div class="grid md:grid-cols-[.9fr_1.1fr]">
+
+      <!-- SELECTED IMAGE -->
+      <div class="relative min-h-[230px] bg-zinc-100 md:min-h-[480px]">
+        <img id="modalImage" src="" alt="Selected prompt inspiration" class="absolute inset-0 h-full w-full object-cover">
+        <span id="modalCategory" class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold"></span>
+      </div>
+
+      <!-- PROMPT CONTENT -->
+      <div class="p-5 sm:p-7">
+
+        <p class="text-[10px] font-bold uppercase tracking-[.17em] text-violet-700">Featured prompt</p>
+
+        <h2 id="modalTitle" class="mt-2 text-2xl font-extrabold leading-tight tracking-tight"></h2>
+
+        <p id="modalDescription" class="mt-3 text-xs leading-6 text-zinc-500"></p>
+
+        <div class="mt-6 flex items-center justify-between gap-3">
+          <h3 class="text-sm font-bold">The prompt</h3>
+          <button id="copyPrompt" class="rounded-full bg-[#22221f] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-700">
+            Copy prompt ↗
+          </button>
+        </div>
+
+        <textarea id="promptText" rows="8" class="mt-3 w-full resize-y rounded-xl border border-black/10 bg-white p-4 text-xs leading-6 text-zinc-700 outline-none focus:border-violet-400" aria-label="Editable prompt"></textarea>
+
+        <!-- USE PROMPT ANYWHERE -->
+        <div class="mt-5 rounded-2xl border border-violet-200 bg-violet-50 p-4">
+
+          <div class="flex items-start gap-3">
+
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-lg text-violet-700">
+              ✦
+            </div>
+
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-zinc-900">Ready to create your image?</h3>
+
+              <p class="mt-1 text-xs leading-6 text-zinc-600">
+                Copy this prompt and paste it into Gemini, ChatGPT, Midjourney, or your favourite AI image generator. Adjust the wording to make the result your own.
+              </p>
+
+              <button id="copyPromptGuide" type="button" class="mt-3 rounded-full bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-700">
+                Copy prompt and get started ↗
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+
+          <button id="downloadPrompt" class="rounded-full border border-black/15 bg-white px-4 py-2.5 text-xs font-semibold hover:bg-zinc-100">
+            Download prompt .txt
+          </button>
+
+          <button id="restorePrompt" class="rounded-full border border-black/15 bg-white px-4 py-2.5 text-xs font-semibold hover:bg-zinc-100">
+            Restore original
+          </button>
+
+        </div>
+
+        <p id="modalFeedback" role="status" aria-live="polite" class="mt-3 min-h-4 text-xs text-emerald-700"></p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const prompts = [
+    {
+      id:1,
+      title:"Golden Hour Editorial Portrait",
+      category:"Photography",
+      image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+      description:"Warm natural light, elegant portrait photography and a timeless editorial aesthetic.",
+      prompt:"Create a high-end editorial portrait photograph of a person, with soft golden-hour sunlight illuminating the face, natural skin texture, delicate highlights, subtle shadows, an elegant composition, a softly blurred background, realistic colour grading, an 85mm portrait lens, shallow depth of field and professional fashion-magazine photography. Preserve natural facial proportions and lifelike details."
+    },
+    {
+      id:2,
+      title:"Luxury Perfume Campaign",
+      category:"Products",
+      image:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
+      description:"Premium product styling with controlled lighting and refined luxury details.",
+      prompt:"Create a luxury fragrance campaign featuring an elegant perfume bottle as the hero subject. Use sculptural studio lighting, refined reflections on the glass, realistic material details, a sophisticated dark backdrop, carefully controlled highlights, premium editorial art direction, precise product focus, balanced negative space and exceptionally polished commercial product photography. Keep the product shape realistic and the composition uncluttered."
+    },
+    {
+      id:3,
+      title:"Dreamy Mountain Escape",
+      category:"Photography",
+      image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+      description:"Layered mountain peaks, atmospheric mist and cinematic landscape composition.",
+      prompt:"Create a breathtaking mountain landscape with layered rugged peaks, atmospheric mist drifting through valleys, dramatic natural light, rich environmental textures and a beautiful sense of scale. Compose the scene with a strong foreground, layered middle distance and expansive background. Use realistic atmospheric perspective, balanced cinematic colour grading, detailed terrain, natural contrast and professional landscape photography."
+    },
+    {
+      id:4,
+      title:"Minimalist Architecture",
+      category:"Architecture",
+      image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85",
+      description:"Geometric architectural forms, crisp lines and a restrained visual palette.",
+      prompt:"Create a sophisticated architectural photograph featuring minimalist contemporary architecture, sculptural geometric forms, clean lines, carefully balanced proportions, subtle concrete and glass textures, directional natural sunlight and elegant shadow patterns. Use a restrained neutral palette, thoughtful framing, straight vertical lines, realistic materials and professional architectural photography. Emphasize structure, negative space and visual harmony."
+    },
+    {
+      id:5,
+      title:"Surreal Cosmic Artwork",
+      category:"Digital Art",
+      image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85",
+      description:"A celestial visual world with rich cosmic colours and immersive depth.",
+      prompt:"Create an imaginative cosmic artwork featuring an expansive celestial environment, luminous nebulae, distant stars, atmospheric layers and dramatic interstellar colour gradients. Use a carefully balanced composition, rich indigo and violet tones, subtle glowing details, convincing depth and a sense of wonder. Render intricate space textures with a polished digital-art finish while maintaining a clear visual focal point."
+    },
+    {
+      id:6,
+      title:"Luxury Watch Photography",
+      category:"Products",
+      image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",
+      description:"Precision product detail, premium materials and dramatic studio highlights.",
+      prompt:"Create an ultra-detailed luxury wristwatch product photograph. Emphasize the precision of the dial, polished metal surfaces, fine craftsmanship, realistic glass reflections and premium material textures. Use dramatic but controlled studio lighting, deep shadows, elegant highlights, a refined dark setting, macro-level detail and high-end advertising art direction. Maintain accurate proportions and a clean, premium composition."
+    },
+    {
+      id:7,
+      title:"Japanese Anime Landscape",
+      category:"Digital Art",
+      image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",
+      description:"A peaceful illustrated environment with expressive colour and atmospheric light.",
+      prompt:"Create a beautifully illustrated anime-inspired landscape with an expansive horizon, expressive clouds, warm sunlight, atmospheric depth and carefully layered natural scenery. Use painterly environmental details, elegant silhouettes, a harmonious colour palette, cinematic composition and a serene emotional mood. Combine clean illustrative shapes with intricate background detail and a polished animation-film aesthetic."
+    },
+    {
+      id:8,
+      title:"Modern Interior Design",
+      category:"Architecture",
+      image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+      description:"Warm minimal interiors with natural materials and balanced styling.",
+      prompt:"Create a premium interior-design photograph of a refined contemporary living space. Feature natural wood, tactile upholstery, sculptural furniture, subtle stone surfaces, carefully selected decor and soft daylight. Use a neutral earthy palette, realistic material textures, balanced architectural framing, natural shadows and sophisticated editorial styling. Keep the room believable, uncluttered and visually harmonious."
+    },
+    {
+      id:9,
+      title:"Black and White Portrait",
+      category:"Portraits",
+      image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85",
+      description:"Expressive monochrome portraiture with rich tonal contrast.",
+      prompt:"Create a striking black-and-white editorial portrait with expressive lighting, rich tonal separation, realistic skin texture, nuanced midtones, deep but detailed shadows and crisp facial definition. Use a simple background, carefully composed framing, natural facial proportions and a professional portrait lens. The image should feel timeless, authentic and emotionally engaging, with refined monochrome processing and no artificial skin smoothing."
+    },
+    {
+      id:10,
+      title:"Fresh Botanical Still Life",
+      category:"Digital Art",
+      image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85",
+      description:"Delicate botanical forms, soft daylight and natural colour relationships.",
+      prompt:"Create an elegant botanical still-life composition featuring fresh flowers and delicate natural forms. Emphasize individual petal textures, organic shapes, subtle colour variation and soft directional daylight. Use an uncluttered background, sophisticated framing, gentle shadows, realistic botanical details and a refined editorial aesthetic. Maintain natural-looking colours and a calm, balanced arrangement."
+    },
+    {
+      id:11,
+      title:"Automotive Campaign",
+      category:"Products",
+      image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
+      description:"Automotive campaign styling with dramatic reflections and dynamic framing.",
+      prompt:"Create a premium automotive campaign photograph featuring a performance vehicle. Emphasize sculpted bodywork, precise surface reflections, dramatic directional lighting, realistic paint and glass materials, a carefully chosen modern environment and dynamic but balanced framing. Use cinematic colour grading, controlled highlights, crisp details and professional automotive advertising aesthetics. Keep the vehicle's geometry coherent and physically believable."
+    },
+    {
+      id:12,
+      title:"Rainy Neon City",
+      category:"Digital Art",
+      image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+      description:"Moody urban atmosphere, glowing lights and dramatic night-time colour.",
+      prompt:"Create a cinematic futuristic city at night with luminous neon signs, atmospheric haze, reflective wet streets, layered urban architecture and vivid contrasting light. Use deep shadows, rich blue and magenta tones, realistic environmental reflections, a strong focal point and immersive perspective. Combine atmospheric storytelling with detailed city textures and sophisticated cinematic colour grading."
+    }
+  ];
+
+  const gallery = document.getElementById('gallery');
+  const search = document.getElementById('search');
+  const filters = document.getElementById('filters');
+  const modal = document.getElementById('modal');
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCategory = document.getElementById('modalCategory');
+  const modalDescription = document.getElementById('modalDescription');
+  const promptText = document.getElementById('promptText');
+  const modalFeedback = document.getElementById('modalFeedback');
+
+  let activeCategory = 'All';
+  let selectedPrompt = null;
+  let visibleLimit = 8;
+  let previousFocus = null;
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+
+    const matching = prompts.filter(item => {
+      const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+      const matchesQuery = (
+        `${item.title} ${item.category} ${item.description} ${item.prompt}`
+      ).toLowerCase().includes(query);
+
+      return matchesCategory && matchesQuery;
+    });
+
+    document.getElementById('resultCount').textContent = matching.length;
+    document.getElementById('noResults').classList.toggle('hidden', matching.length !== 0);
+    document.getElementById('showMore').classList.toggle('hidden', matching.length <= visibleLimit);
+
+    gallery.innerHTML = matching.slice(0, visibleLimit).map(item => `
+      <article class="art-card group min-w-0 overflow-hidden rounded-2xl border border-black/[.06] bg-white">
+        <button class="block w-full text-left" data-open="${item.id}" aria-label="View prompt: ${item.title}">
+          <div class="relative aspect-[4/5] overflow-hidden bg-zinc-100">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              loading="lazy"
+              class="card-image h-full w-full object-cover"
+              onerror="this.style.opacity='.15'"
+            >
+            <span class="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1.5 text-[9px] font-bold text-zinc-800 sm:left-3 sm:top-3 sm:text-[10px]">${item.category}</span>
+            <span class="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-lg opacity-0 shadow-sm transition group-hover:translate-y-0 group-hover:opacity-100">↗</span>
+          </div>
+          <div class="p-3.5 sm:p-4">
+            <h3 class="text-xs font-bold leading-5 sm:text-sm">${item.title}</h3>
+            <p class="line-clamp-2 mt-1.5 text-[10px] leading-5 text-zinc-500 sm:text-xs">${item.description}</p>
+            <div class="mt-3 flex items-center justify-between border-t border-black/[.06] pt-3">
+              <span class="text-[10px] font-medium text-zinc-400">View prompt</span>
+              <span class="text-sm text-violet-700">↗</span>
+            </div>
+          </div>
+        </button>
+      </article>
+    `).join('');
+  }
+
+  function openPrompt(id) {
+    selectedPrompt = prompts.find(item => item.id === Number(id));
+    if (!selectedPrompt) return;
+
+    previousFocus = document.activeElement;
+    modalImage.src = selectedPrompt.image;
+    modalImage.alt = selectedPrompt.title;
+    modalTitle.textContent = selectedPrompt.title;
+    modalCategory.textContent = selectedPrompt.category;
+    modalDescription.textContent = selectedPrompt.description;
+    promptText.value = selectedPrompt.prompt;
+    modalFeedback.textContent = '';
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.classList.add('modal-open');
+    document.getElementById('closeModal').focus();
+  }
+
+  function closePrompt() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.classList.remove('modal-open');
+
+    if (previousFocus && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
+    }
+  }
+
+  async function copyCurrentPrompt() {
+    const text = promptText.value;
+
+    if (!text.trim()) {
+      modalFeedback.textContent = 'There is no prompt to copy.';
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      modalFeedback.textContent = 'Prompt copied! Paste it into your preferred AI image generator.';
+    } catch {
+      promptText.focus();
+      promptText.select();
+
+      try {
+        const success = document.execCommand('copy');
+        modalFeedback.textContent = success
+          ? 'Prompt copied! Paste it into your preferred AI image generator.'
+          : 'Select the prompt and copy it manually.';
+      } catch {
+        modalFeedback.textContent = 'Select the prompt and copy it manually.';
+      }
+    }
+  }
+
+  gallery.addEventListener('click', event => {
+    const button = event.target.closest('[data-open]');
+    if (button) openPrompt(button.dataset.open);
+  });
+
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-category]');
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
+
+    filters.querySelectorAll('.category-btn').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.classList.toggle('bg-white', !active);
+    });
+
+    visibleLimit = 8;
+    render();
+  });
+
+  document.querySelectorAll('[data-nav-category]').forEach(link => {
+    link.addEventListener('click', () => {
+      activeCategory = link.dataset.navCategory;
+
+      filters.querySelectorAll('.category-btn').forEach(item => {
+        const active = item.dataset.category === activeCategory;
+        item.classList.toggle('active', active);
+        item.classList.toggle('bg-white', !active);
+      });
+
+      visibleLimit = 8;
+      render();
+    });
+  });
+
+  search.addEventListener('input', () => {
+    visibleLimit = 8;
+    render();
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+    render();
+  });
+
+  document.getElementById('mobileSearchBtn').addEventListener('click', () => {
+    search.focus();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('showMore').addEventListener('click', () => {
+    visibleLimit = prompts.length;
+    render();
+  });
+
+  document.getElementById('resetSearch').addEventListener('click', () => {
+    search.value = '';
+    activeCategory = 'All';
+    visibleLimit = 8;
+
+    filters.querySelectorAll('.category-btn').forEach(item => {
+      const active = item.dataset.category === 'All';
+      item.classList.toggle('active', active);
+      item.classList.toggle('bg-white', !active);
+    });
+
+    render();
+  });
+
+  document.getElementById('closeModal').addEventListener('click', closePrompt);
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closePrompt();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+      closePrompt();
+    }
+  });
+
+  document.getElementById('copyPrompt').addEventListener('click', copyCurrentPrompt);
+  document.getElementById('copyPromptGuide').addEventListener('click', copyCurrentPrompt);
+
+  document.getElementById('downloadPrompt').addEventListener('click', () => {
+    if (!selectedPrompt) return;
+
+    const blob = new Blob([promptText.value], {
+      type:'text/plain;charset=utf-8'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = `${selectedPrompt.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.txt`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    modalFeedback.textContent = 'Your prompt text file has been downloaded.';
+  });
+
+  document.getElementById('restorePrompt').addEventListener('click', () => {
+    if (!selectedPrompt) return;
+
+    promptText.value = selectedPrompt.prompt;
+    modalFeedback.textContent = 'Original prompt restored.';
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
