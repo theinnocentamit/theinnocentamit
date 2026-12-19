@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Innocent Amit — Landing Page &amp; One-Page Website Studio</title>
+  <meta name="description" content="Beautiful websites. Creative ideas. Digital experiences. Personal portfolio and landing page design studio by Innocent Amit, crafting modern, responsive landing pages, one-page websites, and full-stack web applications.">
+  <meta name="author" content="Innocent Amit">
+  <link rel="canonical" href="https://theinnocentamit.github.io/theinnocentamit/">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="The Innocent Amit — Landing Page &amp; One-Page Website Studio">
+  <meta property="og:description" content="Modern, creative and responsive landing pages, one-page websites, and dynamic web applications designed to bring your ideas to life.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theinnocentamit.github.io/theinnocentamit/">
+  <meta property="og:site_name" content="The Innocent Amit">
+
+  <!-- Inline SVG Favicon Placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 44L32 18L44 44M24.5 35H39.5' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Prevent theme flash before stylesheet paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('innocent-amit-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        /* Fallback to default dark theme */
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       A. NAVIGATION BAR
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="The Innocent Amit — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="9" fill="url(#brand-gradient)"/>
+            <path d="M9.5 22.5L16 9.5L22.5 22.5M12 18H20" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brand-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">The Innocent Amit</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Icon-Only Dark/Light Mode Toggle -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          title="Toggle color theme"
+        >
+          <!-- Sun Icon (visible in dark mode to switch to light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon (visible in light mode to switch to dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         B. HERO SECTION
+         ===================================================================== -->
+    <section class="hero section" id="home" aria-labelledby="hero-heading">
+      <!-- Subtle Decorative Background -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <!-- Availability / Status Indicator -->
+          <div class="status-pill" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open for landing page &amp; one-page web projects</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            Your Ideas Deserve a <span class="gradient-text">Beautiful Website.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Modern, creative and responsive landing pages and one-page websites designed to bring your ideas to life.
+          </p>
+
+          <p class="hero-tagline">
+            Beautiful websites. Creative ideas. Digital experiences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Let's Talk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative Studio Showcase Visual -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="studio-frame">
+            <div class="studio-frame-bar">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-url">theinnocentamit.github.io</div>
+              <div class="window-badge">UI Studio</div>
+            </div>
+            <div class="studio-frame-body">
+              <div class="frame-hero-block">
+                <div class="frame-chip">Landing Page Design</div>
+                <div class="frame-line frame-line-lg"></div>
+                <div class="frame-line frame-line-md"></div>
+                <div class="frame-btn-row">
+                  <span class="frame-pill-primary"></span>
+                  <span class="frame-pill-secondary"></span>
+                </div>
+              </div>
+              <div class="frame-cards-row">
+                <div class="frame-mini-card">
+                  <span class="frame-icon-box icon-indigo"></span>
+                  <span class="frame-mini-line"></span>
+                  <span class="frame-mini-sub"></span>
+                </div>
+                <div class="frame-mini-card">
+                  <span class="frame-icon-box icon-cyan"></span>
+                  <span class="frame-mini-line"></span>
+                  <span class="frame-mini-sub"></span>
+                </div>
+                <div class="frame-mini-card">
+                  <span class="frame-icon-box icon-violet"></span>
+                  <span class="frame-mini-line"></span>
+                  <span class="frame-mini-sub"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge floating-badge-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span>Mobile-First UI</span>
+          </div>
+
+          <div class="floating-badge floating-badge-bottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Clean Frontend</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         C. PORTFOLIO SECTION
+         ===================================================================== -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Portfolio</span>
+          <h2 class="section-title" id="portfolio-heading">Selected Work</h2>
+          <p class="section-description">
+            Explore some of my website designs and digital experiences.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- PROJECT 1 -->
+          <article class="project-card reveal">
+            <div class="project-preview preview-coming-soon" role="img" aria-label="Visual preview illustration of Coming Soon Website">
+              <div class="mockup-browser">
+                <div class="mockup-top">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-canvas canvas-launch">
+                  <span class="mock-pill">LAUNCHING SOON</span>
+                  <div class="mock-heading"></div>
+                  <div class="mock-countdown">
+                    <div class="mock-time"><span>14</span><small>Days</small></div>
+                    <div class="mock-time"><span>08</span><small>Hrs</small></div>
+                    <div class="mock-time"><span>42</span><small>Min</small></div>
+                  </div>
+                  <div class="mock-input-bar">
+                    <span class="mock-input"></span>
+                    <span class="mock-submit"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">Coming Soon Page</span>
+              </div>
+              <h3 class="project-title">Coming Soon Website</h3>
+              <p class="project-description">
+                A modern Coming Soon landing page for upcoming businesses, products and brand launches.
+              </p>
+              <a
+                href="https://theinnocentamit.github.io/theinnocentamit/Coming%20Soon.html"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card reveal">
+            <div class="project-preview preview-prompt" role="img" aria-label="Visual preview illustration of Prompt Website">
+              <div class="mockup-browser">
+                <div class="mockup-top">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-canvas canvas-prompt">
+                  <div class="mock-search-bar">
+                    <span class="mock-search-dot"></span>
+                    <span class="mock-search-text"></span>
+                  </div>
+                  <div class="mock-prompt-grid">
+                    <div class="mock-prompt-card">
+                      <span class="mock-tag tag-a"></span>
+                      <span class="mock-line"></span>
+                      <span class="mock-line short"></span>
+                    </div>
+                    <div class="mock-prompt-card">
+                      <span class="mock-tag tag-b"></span>
+                      <span class="mock-line"></span>
+                      <span class="mock-line short"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">Creative Experience</span>
+              </div>
+              <h3 class="project-title">Prompt Website</h3>
+              <p class="project-description">
+                A creative website experience focused on prompt-related content and digital inspiration.
+              </p>
+              <a
+                href="https://theinnocentamit.github.io/theinnocentamit/Prompt_website.html"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="project-card reveal">
+            <div class="project-preview preview-marketplace" role="img" aria-label="Visual preview illustration of Stream Saver Marketplace">
+              <div class="mockup-browser">
+                <div class="mockup-top">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-canvas canvas-market">
+                  <div class="mock-market-hero">
+                    <span class="mock-market-title"></span>
+                    <span class="mock-market-cta"></span>
+                  </div>
+                  <div class="mock-market-items">
+                    <div class="mock-item">
+                      <span class="mock-thumb thumb-1"></span>
+                      <span class="mock-line"></span>
+                    </div>
+                    <div class="mock-item">
+                      <span class="mock-thumb thumb-2"></span>
+                      <span class="mock-line"></span>
+                    </div>
+                    <div class="mock-item">
+                      <span class="mock-thumb thumb-3"></span>
+                      <span class="mock-line"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">Marketplace UI</span>
+              </div>
+              <h3 class="project-title">Stream Saver Marketplace</h3>
+              <p class="project-description">
+                A marketplace-style website showcasing an online digital experience.
+              </p>
+              <a
+                href="https://theinnocentamit.github.io/theinnocentamit/stream-saver-marketplace.html"
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===============================================================
+             FEATURED FULL-STACK & DYNAMIC PROJECTS
+             =============================================================== -->
+        <div class="featured-projects">
+          <div class="subsection-header reveal">
+            <span class="section-eyebrow">Full-Stack &amp; Web Apps</span>
+            <h3 class="subsection-title">Featured Dynamic Projects</h3>
+            <p class="subsection-description">
+              Larger end-to-end web applications built with frontend interfaces, backend logic, and database integration.
+            </p>
+          </div>
+
+          <div class="featured-list">
+            <!-- BIG PROJECT 1: BuyAnythings.in -->
+            <article class="featured-card reveal">
+              <div class="featured-preview preview-ecommerce" role="img" aria-label="Visual preview illustration of BuyAnythings.in">
+                <div class="mockup-browser">
+                  <div class="mockup-top">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="mockup-canvas canvas-store">
+                    <div class="mock-store-nav">
+                      <span class="mock-store-logo"></span>
+                      <span class="mock-store-search"></span>
+                      <span class="mock-store-cart"></span>
+                    </div>
+                    <div class="mock-store-banner">
+                      <span class="mock-banner-title"></span>
+                      <span class="mock-banner-btn"></span>
+                    </div>
+                    <div class="mock-store-grid">
+                      <div class="mock-product">
+                        <span class="mock-product-img p-1"></span>
+                        <span class="mock-line"></span>
+                        <span class="mock-price"></span>
+                      </div>
+                      <div class="mock-product">
+                        <span class="mock-product-img p-2"></span>
+                        <span class="mock-line"></span>
+                        <span class="mock-price"></span>
+                      </div>
+                      <div class="mock-product">
+                        <span class="mock-product-img p-3"></span>
+                        <span class="mock-line"></span>
+                        <span class="mock-price"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="featured-body">
+                <div class="project-meta">
+                  <span class="badge">Full-Stack Web Application</span>
+                </div>
+                <h4 class="featured-title">BuyAnythings.in</h4>
+                <p class="featured-description">
+                  A full-featured dynamic e-commerce and web platform built with a responsive frontend, server-side PHP logic, and MySQL database management.
+                </p>
+
+                <!-- Tech Stack Tags -->
+                <ul class="tech-stack" aria-label="Technologies used">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                  <li>PHP</li>
+                  <li>MySQL</li>
+                </ul>
+
+                <div class="featured-actions">
+                  <a
+                    href="https://buyanythings.in"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>View Live Website</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"/>
+                      <path d="M7 7h10v10"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!--
+              TO ADD ANOTHER BIG PROJECT LATER:
+              Copy the entire <article class="featured-card reveal">...</article> block above,
+              paste it here, and update the title, description, tech-stack <li> items, and href URL.
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         D. SERVICES SECTION
+         ===================================================================== -->
+    <section class="section section-alt" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Services</span>
+          <h2 class="section-title" id="services-heading">What I Can Create For You</h2>
+          <p class="section-description">
+            Thoughtfully designed web experiences tailored to present your brand, product, or idea with clarity and style.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M3 9h18"/>
+                <path d="M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Landing Page Design</h3>
+            <p class="card-text">
+              Focused, structured landing pages crafted to introduce your offer, communicate value clearly, and guide visitors to take action.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M6 8h12"/>
+                <path d="M6 12h7"/>
+                <path d="M6 16h4"/>
+              </svg>
+            </div>
+            <h3 class="card-title">One-Page Business Websites</h3>
+            <p class="card-text">
+              Clean single-page websites that bring your story, services, and contact options together in one seamless scrolling experience.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Coming Soon Websites</h3>
+            <p class="card-text">
+              Polished pre-launch pages that establish an online presence early and build anticipation ahead of your brand or product reveal.
+            </p>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Personal Portfolio Websites</h3>
+            <p class="card-text">
+              Modern portfolio layouts designed to highlight your skills, showcase your work, and help people connect with you effortlessly.
+            </p>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7.5 4.27 9 5.15"/>
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Product Landing Pages</h3>
+            <p class="card-text">
+              Dedicated showcase pages for digital products, apps, or physical goods with clean feature highlights and clear visual hierarchy.
+            </p>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="service-card reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Creative Website Design</h3>
+            <p class="card-text">
+              Expressive, custom-styled web concepts that combine thoughtful typography, subtle motion, and memorable visual direction.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         E. WHY CHOOSE THESE DESIGNS
+         ===================================================================== -->
+    <section class="section" id="why-choose" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Design Principles</span>
+          <h2 class="section-title" id="why-heading">Why Choose These Designs</h2>
+          <p class="section-description">
+            Every page is built around core web fundamentals so your site feels polished across every device.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">Mobile-First Responsive Layouts</h3>
+              <p class="feature-text">Designed to adapt smoothly from compact smartphones to tablets and wide desktop displays.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">Modern and Clean UI</h3>
+              <p class="feature-text">Balanced spacing, refined typography, and clutter-free interfaces that keep attention on your message.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">Fast-Loading Frontend</h3>
+              <p class="feature-text">Lightweight HTML, CSS, and vanilla JavaScript without unnecessary bloat or heavy dependencies.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">User-Friendly Navigation</h3>
+              <p class="feature-text">Clear page flow and intuitive controls that help visitors find what they need without friction.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">Attractive Visual Design</h3>
+              <p class="feature-text">Cohesive color palettes, subtle depth, and thoughtful micro-interactions that elevate your presentation.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-title">Simple and Accessible Layouts</h3>
+              <p class="feature-text">Semantic structure, readable contrast, and keyboard-friendly controls built for everyday usability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         F. WHO NEEDS A LANDING PAGE?
+         ===================================================================== -->
+    <section class="section section-alt" id="audience" aria-labelledby="audience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Built For</span>
+          <h2 class="section-title" id="audience-heading">Who Needs a Landing Page?</h2>
+          <p class="section-description">
+            A focused website gives your idea a clear, memorable home on the web.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Startups</h3>
+            <p class="card-text">
+              Present a new product, test an idea, or launch a clean pre-launch page that explains what you are building.
+            </p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Small Businesses</h3>
+            <p class="card-text">
+              Establish a trustworthy online storefront with your core services, location details, and direct contact links.
+            </p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 8-6 4 6 4V8Z"/>
+                <rect x="2" y="6" width="14" height="12" rx="2"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Creators</h3>
+            <p class="card-text">
+              Bring your content, digital releases, and links together into a cohesive personal brand hub.
+            </p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Freelancers</h3>
+            <p class="card-text">
+              Showcase your portfolio, outline your services, and make it easy for prospective clients to reach out.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         G. ABOUT SECTION
+         ===================================================================== -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <!-- Elegant CSS & SVG Profile Illustration -->
+        <div class="about-visual reveal" aria-hidden="true">
+          <div class="profile-card">
+            <div class="profile-glow"></div>
+            <div class="profile-avatar">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="56" fill="url(#avatar-bg)"/>
+                <circle cx="60" cy="46" r="18" fill="white" fill-opacity="0.92"/>
+                <path d="M29 97c4.5-16.5 16.5-25 31-25s26.5 8.5 31 25" stroke="white" stroke-opacity="0.92" stroke-width="12" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="avatar-bg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366F1"/>
+                    <stop offset="0.55" stop-color="#8B5CF6"/>
+                    <stop offset="1" stop-color="#06B6D4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="profile-info">
+              <span class="profile-name">Innocent Amit</span>
+              <span class="profile-role">Web Designer &amp; Frontend Creator</span>
+            </div>
+            <div class="profile-tokens">
+              <span class="token-chip">HTML5</span>
+              <span class="token-chip">CSS3</span>
+              <span class="token-chip">JavaScript</span>
+              <span class="token-chip">PHP &amp; MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow">About</span>
+          <h2 class="section-title" id="about-heading">Hello, I'm Amit.</h2>
+          <p class="about-text">
+            Welcome to The Innocent Amit. I enjoy creating modern, attractive and user-friendly websites. My focus is on building landing pages and one-page website experiences that help people present their ideas online.
+          </p>
+          <p class="about-subtext">
+            Whether it is a clean launch page, a personal portfolio, or a dynamic full-stack web application, I care about clear layout structure, thoughtful visual details, and smooth responsiveness across screens.
+          </p>
+          <div class="about-actions">
+            <a href="#portfolio" class="btn btn-secondary">View Selected Work</a>
+            <a href="https://github.com/theinnocentamit" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Profile</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/>
+                <path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         H. CONTACT SECTION
+         ===================================================================== -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title" id="contact-heading">Have an Idea? Let's Build It.</h2>
+          <p class="section-description">
+            Looking for a landing page or one-page website? Let's discuss your project.
+          </p>
+
+          <div class="contact-actions">
+            <!-- WhatsApp Contact Button -->
+            <a
+              href="https://wa.me/91YOURNUMBER"
+              class="btn btn-primary contact-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Message on WhatsApp</span>
+            </a>
+
+            <!-- Email Contact Button -->
+            <a
+              href="mailto:YOUR_EMAIL_ADDRESS"
+              class="btn btn-secondary contact-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>Send an Email</span>
+            </a>
+
+            <!-- GitHub Profile Link -->
+            <a
+              href="https://github.com/theinnocentamit"
+              class="btn btn-secondary contact-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       I. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="The Innocent Amit — Back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="9" fill="url(#footer-brand-gradient)"/>
+                <path d="M9.5 22.5L16 9.5L22.5 22.5M12 18H20" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="footer-brand-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366F1"/>
+                    <stop offset="1" stop-color="#06B6D4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand-text">The Innocent Amit</span>
+          </a>
+          <p class="footer-description">
+            Beautiful websites. Creative ideas. Digital experiences. Crafting modern landing pages and one-page websites.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Portfolio</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://theinnocentamit.github.io/theinnocentamit/Coming%20Soon.html" target="_blank" rel="noopener noreferrer">
+                Coming Soon Website
+              </a>
+            </li>
+            <li>
+              <a href="https://theinnocentamit.github.io/theinnocentamit/Prompt_website.html" target="_blank" rel="noopener noreferrer">
+                Prompt Website
+              </a>
+            </li>
+            <li>
+              <a href="https://theinnocentamit.github.io/theinnocentamit/stream-saver-marketplace.html" target="_blank" rel="noopener noreferrer">
+                Stream Saver Marketplace
+              </a>
+            </li>
+            <li>
+              <a href="https://buyanythings.in" target="_blank" rel="noopener noreferrer">
+                BuyAnythings.in
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://github.com/theinnocentamit" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+            <li>
+              <a href="https://wa.me/91YOURNUMBER" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </li>
+            <li>
+              <a href="mailto:YOUR_EMAIL_ADDRESS">Email</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span id="current-year"></span> The Innocent Amit. All rights reserved.
+        </p>
+
+        <button
+          type="button"
+          class="icon-btn back-to-top"
+          id="back-to-top"
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
